@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeque Juárez · Los Auténticos Tacos Árabes</title>
+<meta name="description" content="Jeque Juárez — los auténticos tacos árabes en Jesús María, Aguascalientes. Carne al trompo marinada estilo libanés en pan árabe. Yallah Habibi.">
+<style>/* Jeque Juárez — fuentes de marca.
+   Las Deacon se completaron con acentos, Ñ, $, %, ¡, ¿ y puntuación (tomados de Barlow) para que todo salga en la misma letra. */
+@font-face{
+  font-family:"Deacon Condensed";
+  src:url("assets/fuentes/deacon-condensed-black.woff2") format("woff2");
+  font-weight:900;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Deacon Condensed";
+  src:url("assets/fuentes/deacon-condensed-medium.woff2") format("woff2");
+  font-weight:500;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Deacon Condensed";
+  src:url("assets/fuentes/deacon-condensed-book.woff2") format("woff2");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Deacon";
+  src:url("assets/fuentes/deacon-black.woff2") format("woff2");
+  font-weight:900;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Deacon";
+  src:url("assets/fuentes/deacon-medium.woff2") format("woff2");
+  font-weight:500;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Deacon";
+  src:url("assets/fuentes/deacon-book.woff2") format("woff2");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Deacon";
+  src:url("assets/fuentes/deacon-light.woff2") format("woff2");
+  font-weight:300;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"DG Faseh";
+  src:url("assets/fuentes/dg-faseh-bold.ttf") format("truetype");
+  font-weight:700;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"DG Faseh";
+  src:url("assets/fuentes/dg-faseh-regular.ttf") format("truetype");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+</style>
+<style>/* ===== Jeque Juárez — core styles (rótulo mexicano) ===== */
+:root{
+  /* brand palette */
+  --orange:#fb7200;
+  --orange-deep:#d35f00;
+  --green:#008f45;
+  --green-deep:#00713a;
+  --black:#161310;
+  --black-soft:#322c26;
+  --white:#ffffff;
+  --paper:#fcf7ee;     /* barely-warm white for large fields */
+
+  /* legacy aliases used across sections.css */
+  --red:var(--orange);
+  --red-deep:var(--orange-deep);
+  --cream:var(--paper);
+  --cream-2:#ffffff;
+  --ink:var(--black);
+  --ink-soft:var(--black-soft);
+  --gold:var(--green);
+
+  --maxw:1280px;
+  --pad:clamp(20px,5vw,72px);
+  --r:14px;
+
+  --cond:"Deacon Condensed",-apple-system,system-ui,sans-serif;
+  --serif:"Deacon",system-ui,sans-serif;
+  --arab:"DG Faseh",serif;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--black);
+  font-family:var(--serif);
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--orange);color:var(--white)}
+
+/* ---- type ---- */
+.display{
+  font-family:var(--cond);
+  font-weight:900;
+  line-height:.84;
+  letter-spacing:-.01em;
+  text-transform:uppercase;
+  margin:0;
+}
+/* rótulo: outlined block-shadow lettering, like a painted taquería sign */
+.rotulo{
+  paint-order:stroke fill;
+  line-height:.92;
+  -webkit-text-stroke:.05em var(--black);
+  text-shadow:.07em .08em 0 var(--black);
+}
+.rotulo--ink{ -webkit-text-stroke-color:var(--black); text-shadow:.085em .1em 0 var(--black) }
+.rotulo--green{ -webkit-text-stroke-color:var(--black); text-shadow:.085em .1em 0 var(--green) }
+.rotulo--orange{ -webkit-text-stroke-color:var(--black); text-shadow:.085em .1em 0 var(--orange) }
+.rotulo .script{ -webkit-text-stroke:0; text-shadow:none }
+.kicker{
+  font-family:var(--cond);
+  font-weight:500;
+  text-transform:uppercase;
+  letter-spacing:.22em;
+  font-size:clamp(12px,1vw,15px);
+}
+.lead{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(17px,1.5vw,21px);
+  line-height:1.5;
+}
+.script{ font-family:var(--arab); font-weight:700; }
+
+/* ---- layout helpers ---- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+.section{padding-block:clamp(64px,9vw,124px)}
+
+/* ---- ornamental rule (double line + star) ---- */
+.rule{display:flex;align-items:center;gap:14px;color:currentColor}
+.rule::before,.rule::after{content:"";flex:1;height:0;
+  border-top:2px solid currentColor;box-shadow:0 5px 0 -3px currentColor}
+.rule .star{width:16px;height:16px;flex:none}
+
+/* ---- buttons (chunky, hard-shadow) ---- */
+.btn{
+  --bs:var(--black);
+  display:inline-flex;align-items:center;gap:.55em;
+  font-family:var(--cond);font-weight:900;text-transform:uppercase;
+  letter-spacing:.03em;font-size:clamp(15px,1.1vw,17px);
+  padding:.82em 1.4em;border-radius:12px;
+  border:2.5px solid var(--black);cursor:pointer;
+  box-shadow:4px 4px 0 var(--bs);
+  transition:transform .12s ease, box-shadow .12s ease, background .2s ease, color .2s ease;
+  white-space:nowrap;
+}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--bs)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--bs)}
+.btn--white{background:var(--white);color:var(--black)}
+.btn--orange{background:var(--orange);color:var(--white)}
+.btn--green{background:var(--green);color:var(--white)}
+.btn--black{background:var(--black);color:var(--white)}
+.btn--ghost{background:transparent;color:currentColor;box-shadow:none;border-color:currentColor}
+.btn--ghost:hover{box-shadow:none;transform:translateY(-2px)}
+.btn--wa:hover{background:#1fa855;color:#fff}
+/* legacy aliases */
+.btn--solid{background:var(--black);color:var(--white)}
+.btn--cream{background:var(--white);color:var(--black)}
+.btn--red{background:var(--orange);color:var(--white)}
+
+/* ---- 8-pointed star (khatam) ---- */
+.star{
+  display:inline-block;width:1em;height:1em;
+  background:currentColor;
+  clip-path:polygon(
+    50% 0%, 61% 18%, 82% 18%, 82% 39%, 100% 50%, 82% 61%,
+    82% 82%, 61% 82%, 50% 100%, 39% 82%, 18% 82%, 18% 61%,
+    0% 50%, 18% 39%, 18% 18%, 39% 18%
+  );
+}
+
+/* ---- scalloped decorative band ---- */
+.scallop{height:22px;width:100%;
+  background:radial-gradient(circle at 50% 0,var(--sc,var(--orange)) 0 11px,transparent 12px) repeat-x;
+  background-size:30px 22px}
+
+/* ---- photo placeholder (striped, labeled) ---- */
+.ph{
+  position:relative;overflow:hidden;
+  --ph-ink:255,255,255;
+  background:
+    repeating-linear-gradient(135deg,
+      rgba(var(--ph-ink),.13) 0 2px, transparent 2px 13px),
+    rgba(var(--ph-ink),.06);
+  display:flex;flex-direction:column;gap:9px;align-items:center;justify-content:center;
+  color:rgba(var(--ph-ink),.82);
+}
+.ph .star{width:18px;height:18px;opacity:.7}
+.ph__lbl{
+  font-family:ui-monospace,Menlo,monospace;
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  text-align:center;padding:0 16px;line-height:1.4;
+}
+.ph--light{--ph-ink:22,19,16}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}
+</style>
+<style>/* ===== Jeque Juárez — sections ===== */
+
+/* ---- marquee ---- */
+.marquee{
+  background:var(--ink);color:var(--cream);
+  overflow:hidden;white-space:nowrap;
+  border-block:2px solid var(--ink);
+  padding-block:13px;
+}
+.marquee--cream{background:var(--cream);color:var(--ink);border-color:var(--ink)}
+.marquee__track{
+  display:inline-flex;align-items:center;gap:0;
+  animation:scroll var(--marq,34s) linear infinite;
+  will-change:transform;
+}
+.marquee:hover .marquee__track{animation-play-state:paused}
+.marquee__item{
+  font-family:var(--cond);font-weight:900;text-transform:uppercase;
+  letter-spacing:.04em;font-size:16px;padding-inline:22px;
+  display:inline-flex;align-items:center;gap:22px;
+}
+.marquee .star{width:13px;height:13px;color:var(--red)}
+.marquee--cream .star{color:var(--red)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee__track{animation:none}}
+
+/* ---- nav ---- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:var(--red);color:var(--cream);
+  border-bottom:2px solid var(--ink);
+}
+.nav__in{
+  max-width:var(--maxw);margin:0 auto;padding:14px var(--pad);
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.nav__brand{display:flex;align-items:center;gap:12px}
+.nav__brand img{height:46px;width:auto}
+.nav__links{display:flex;align-items:center;gap:30px}
+.nav__links a{
+  font-family:var(--cond);font-weight:500;text-transform:uppercase;
+  letter-spacing:.14em;font-size:14px;position:relative;padding-block:4px;
+}
+.nav__links a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;
+  background:currentColor;transition:right .25s ease;
+}
+.nav__links a:hover::after{right:0}
+.nav__cta{display:flex;align-items:center;gap:12px}
+.nav__burger{display:none;background:none;border:0;color:inherit;cursor:pointer;padding:6px}
+.nav__burger svg{width:28px;height:28px}
+@media(max-width:880px){
+  .nav__links{
+    position:fixed;inset:64px 0 auto 0;flex-direction:column;gap:0;
+    background:var(--red);border-bottom:2px solid var(--ink);
+    padding:8px 0;transform:translateY(-130%);transition:transform .3s ease;
+  }
+  .nav__links[data-open="true"]{transform:translateY(0)}
+  .nav__links a{width:100%;padding:16px var(--pad);border-top:1px solid rgba(238,232,208,.18)}
+  .nav__burger{display:block}
+  .nav__cta .btn--hideSm{display:none}
+}
+
+/* ---- hero ---- */
+.hero{
+  background:var(--red);color:var(--cream);
+  position:relative;overflow:hidden;
+  padding-block:clamp(48px,7vw,96px);
+}
+.hero__grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,64px);
+  align-items:center;
+}
+.hero__eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.hero__eyebrow .star{width:16px;height:16px}
+.hero h1{font-size:clamp(58px,9.2vw,148px)}
+.hero h1 .script{
+  display:block;font-family:var(--arab);text-transform:none;
+  font-weight:700;font-size:.6em;line-height:1;color:var(--white);
+  margin:.06em 0 .02em;letter-spacing:0;
+  -webkit-text-stroke:0;text-shadow:.04em .05em 0 rgba(0,0,0,.35);
+}
+.hero__sub{max-width:34ch;margin:28px 0 32px;color:#fff;font-weight:500}
+.hero__actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero__media{position:relative}
+.hero__media image-slot,.hero__media .ph{
+  width:100%;aspect-ratio:4/4.6;border-radius:var(--r);
+  border:3px solid var(--black);transform:rotate(2.2deg);
+  box-shadow:14px 16px 0 var(--black);
+}
+.hero__stamp{
+  position:absolute;left:-40px;bottom:-30px;width:236px;height:auto;
+  transform:rotate(-7deg);
+}
+.hero__stamp .seal{
+  border-radius:16px;
+  border:3px solid var(--black);background:var(--green);
+  display:flex;align-items:center;justify-content:center;
+  padding:16px 18px;box-shadow:6px 7px 0 var(--black);
+}
+.hero__stamp .seal img{width:100%;height:auto;display:block}
+.hero__deco{position:absolute;inset:0;pointer-events:none;opacity:.34}
+.hero__deco .star{position:absolute;color:var(--white)}
+
+/* tweak: hero in cream */
+.hero-cream .hero{background:var(--cream);color:var(--ink)}
+.hero-cream .hero h1,.hero-cream .hero h1 .script{color:var(--red)}
+.hero-cream .hero__sub{color:var(--ink-soft)}
+.hero-cream .hero__eyebrow .kicker,.hero-cream .hero__eyebrow .star{color:var(--red)}
+.hero-cream .hero__deco .star{color:var(--red);opacity:.5}
+.hero-cream .hero .btn--cream{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.hero-cream .hero .btn--cream:hover{background:var(--red);border-color:var(--red)}
+.hero-cream .hero .btn--ghost{color:var(--ink)}
+.hero-cream .hero__media .ph{--ph-ink:22,19,16}
+.hero-cream .hero__stamp .seal{background:var(--orange)}
+
+/* tweak: decorations off */
+.no-deco .hero__deco{display:none}
+@media(max-width:880px){
+  .hero__grid{grid-template-columns:1fr;gap:38px}
+  .hero__media{max-width:440px;margin-inline:auto;width:100%}
+  .hero__stamp{width:170px;left:auto;right:-8px;bottom:-20px}
+}
+
+/* ---- historia ---- */
+.historia{background:var(--cream);color:var(--ink);position:relative}
+.historia__grid{
+  display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,5vw,80px);
+  align-items:center;
+}
+.historia__side{
+  font-family:var(--cond);font-weight:900;text-transform:uppercase;
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font-size:clamp(64px,11vw,156px);line-height:.8;color:var(--orange);
+  letter-spacing:-.02em;
+  paint-order:stroke fill;-webkit-text-stroke:3px var(--black);
+  text-shadow:6px 7px 0 var(--green);
+}
+.historia h2{font-size:clamp(40px,5.6vw,84px);margin-bottom:8px;color:var(--orange)}
+.historia h2 .script{font-family:var(--arab);font-weight:700;text-transform:none;color:var(--black);-webkit-text-stroke:0;text-shadow:none}
+.historia__lead{max-width:54ch;margin:18px 0 26px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.fact{border-top:2px solid var(--ink);padding-top:14px}
+.fact b{display:block;font-family:var(--cond);font-weight:900;font-size:clamp(30px,3.4vw,46px);line-height:1;color:var(--red)}
+.fact b.pendiente{font-size:clamp(20px,2vw,26px);color:#a39a88;font-style:italic;font-weight:500}
+.fact span{font-size:13px;color:var(--ink-soft);display:block;margin-top:6px}
+@media(max-width:760px){
+  .historia__grid{grid-template-columns:1fr}
+  .historia__side{writing-mode:horizontal-tb;transform:none;font-size:clamp(50px,18vw,90px)}
+  .facts{grid-template-columns:1fr;gap:10px}
+}
+
+/* ---- menú ---- */
+.menu{background:var(--ink);color:var(--cream)}
+.menu__head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:46px}
+.menu__head h2{font-size:clamp(44px,7vw,104px)}
+.menu__head .script{font-family:var(--arab);font-weight:700;text-transform:none;color:var(--red);display:block;font-size:.34em;line-height:1;margin-bottom:.1em}
+.menu__tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.menu__tab{
+  font-family:var(--cond);font-weight:500;text-transform:uppercase;letter-spacing:.1em;
+  font-size:14px;padding:.6em 1.1em;border-radius:100px;border:2px solid rgba(238,232,208,.32);
+  background:none;color:var(--cream);cursor:pointer;transition:.2s;
+}
+.menu__tab[aria-selected="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.menu__panel{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,27vw,360px);gap:clamp(28px,4vw,56px);align-items:start}
+.menu__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,44px);align-content:start}
+.mitem{display:grid;grid-template-columns:1fr auto;gap:8px 18px;align-items:baseline;
+  padding:20px 0;border-top:1px solid rgba(238,232,208,.2)}
+.mitem:nth-child(-n+2){border-top:0}
+.mitem__name{font-family:var(--cond);font-weight:900;text-transform:uppercase;font-size:clamp(20px,2vw,27px);line-height:1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mitem__tag{font-family:var(--cond);font-weight:500;font-size:11px;letter-spacing:.12em;color:var(--ink);background:var(--gold);padding:3px 8px;border-radius:100px}
+.mitem__tag--spicy{background:var(--red);color:var(--cream)}
+.mitem__price{font-family:var(--cond);font-weight:900;font-size:clamp(20px,2vw,27px);color:var(--red)}
+.mitem__desc{grid-column:1/2;color:#cfc7b0;font-size:14.5px;line-height:1.45;margin-top:2px;max-width:46ch}
+.menu__media{position:sticky;top:96px;display:flex;flex-direction:column;gap:16px}
+.menu__media image-slot,.menu__media .ph{width:100%;aspect-ratio:1/1;border-radius:var(--r);border:2px solid rgba(238,232,208,.4);overflow:hidden}
+.menu__media img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.menu__foto-pie{font-family:var(--cond);font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:#cfc7b0;margin:-4px 0 0}
+.menu__note{font-size:12.5px;color:#bdb49d;display:flex;align-items:center;gap:8px}
+.menu__note .star{width:11px;height:11px;color:var(--red)}
+@media(max-width:1000px){.menu__list{grid-template-columns:minmax(0,1fr)}.mitem:nth-child(2){border-top:1px solid rgba(238,232,208,.2)}}
+@media(max-width:820px){.menu__panel{grid-template-columns:minmax(0,1fr)}.menu__media{position:static;order:-1}.menu__media image-slot,.menu__media .ph{aspect-ratio:16/9}}
+
+/* ---- galería ---- */
+.galeria{background:var(--cream);color:var(--ink)}
+.galeria__head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.galeria__head h2{font-size:clamp(40px,6vw,92px)}
+.galeria__head .ig{display:inline-flex;align-items:center;gap:10px;font-family:var(--cond);font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:var(--red)}
+.galeria__social{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.galeria__social .ig:hover{color:var(--green)}
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.reel{position:relative;border-radius:var(--r);overflow:hidden;border:2px solid var(--ink);
+  background:var(--ink);aspect-ratio:9/16;display:block;transition:transform .2s ease}
+.reel:hover{transform:translateY(-4px)}
+.reel image-slot,.reel .ph{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0}
+.reel__grad{position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(20,15,10,.82));z-index:2;pointer-events:none}
+.reel__meta{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;color:var(--cream);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.reel__plays{display:flex;align-items:center;gap:7px;font-family:var(--cond);font-weight:900;font-size:18px}
+.reel__plays svg{width:15px;height:15px}
+.reel__rank{position:absolute;top:10px;left:10px;z-index:3;width:30px;height:30px;border-radius:50%;
+  background:var(--red);color:var(--cream);display:flex;align-items:center;justify-content:center;
+  font-family:var(--cond);font-weight:900;font-size:15px;border:2px solid var(--cream)}
+.reel__play{position:absolute;z-index:3;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:.2s}
+.reel:hover .reel__play{opacity:1}
+.reel__play span{width:54px;height:54px;border-radius:50%;background:rgba(238,232,208,.92);display:flex;align-items:center;justify-content:center}
+.reel__play svg{width:22px;height:22px;color:var(--ink);margin-left:3px}
+.galeria__cta{text-align:center;margin-top:42px}
+@media(max-width:900px){.reels{grid-template-columns:repeat(2,1fr)}}
+
+/* ---- ubicación ---- */
+.local{background:var(--red);color:var(--cream)}
+.local__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:stretch}
+.local h2{font-size:clamp(40px,5.6vw,82px);margin-bottom:6px}
+.local h2 .script{font-family:var(--arab);font-weight:700;text-transform:none;display:block;font-size:.3em;margin-bottom:.1em}
+.local__card{background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:var(--r);padding:clamp(22px,3vw,34px);box-shadow:10px 12px 0 rgba(29,23,16,.5)}
+.local__addr{font-family:var(--serif);font-size:18px;line-height:1.5;margin:0 0 22px}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:11px 0;border-top:1px solid rgba(29,23,16,.18)}
+.hours tr:first-child td{border-top:0}
+.hours td:last-child{text-align:right;font-family:var(--cond);font-weight:900;text-transform:uppercase;letter-spacing:.03em}
+.hours tr[data-today="true"]{color:var(--red)}
+.hours tr[data-today="true"] td{font-weight:700}
+.local__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.local__map{border-radius:var(--r);border:2px solid var(--ink);overflow:hidden;min-height:340px;position:relative;box-shadow:-10px 12px 0 rgba(29,23,16,.5)}
+.local__map image-slot,.local__map .ph{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0}
+.local__sticker{position:absolute;z-index:4;left:16px;bottom:20px;width:210px;height:auto;
+  transform:rotate(-5deg);filter:drop-shadow(3px 4px 0 var(--white))}
+@media(max-width:520px){.local__sticker{width:150px}}
+.local__pin{position:absolute;z-index:3;top:50%;left:50%;transform:translate(-50%,-100%);color:var(--ink);text-align:center}
+.local__pin .dot{width:20px;height:20px;border-radius:50% 50% 50% 0;background:var(--red);border:2px solid var(--ink);transform:rotate(-45deg);margin:0 auto}
+@media(max-width:820px){.local__grid{grid-template-columns:1fr}.local__map{min-height:260px}}
+
+/* ---- footer ---- */
+.foot{background:var(--ink);color:var(--cream);padding-block:clamp(54px,7vw,90px)}
+.foot__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;align-items:start}
+.foot__brand img{height:160px;width:auto;margin-bottom:18px;filter:invert(1) sepia(.15) brightness(.97)}  /* el logo es negro: se aclara para el fondo oscuro */
+.foot__brand p{color:#c8c0a8;max-width:34ch;font-size:14.5px;line-height:1.5}
+.foot h4{font-family:var(--cond);font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:15px;margin:0 0 16px;color:#cfc7b0}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;font-size:15px}
+.foot ul a:hover{color:var(--red)}
+.foot__bottom{max-width:var(--maxw);margin:48px auto 0;padding:22px var(--pad) 0;border-top:1px solid rgba(238,232,208,.18);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#a89f88}
+.foot__bottom .script{font-family:var(--arab);font-weight:700;color:var(--cream);font-size:20px}
+@media(max-width:760px){.foot__grid{grid-template-columns:1fr;gap:34px}.foot__brand img{height:120px}}
+</style>
+
+</head>
+<body class="theme-red">
+
+<!-- ====== TOP MARQUEE ====== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span class="marquee__item">Los Auténticos Tacos Árabes <i class="star"></i></span>
+    <span class="marquee__item">Carne al Trompo Estilo Libanés <i class="star"></i></span>
+    <span class="marquee__item">Pan Árabe Hecho en Casa <i class="star"></i></span>
+    <span class="marquee__item">Yallah Habibi <i class="star"></i></span>
+    <span class="marquee__item">Los Auténticos Tacos Árabes <i class="star"></i></span>
+    <span class="marquee__item">Carne al Trompo Estilo Libanés <i class="star"></i></span>
+    <span class="marquee__item">Pan Árabe Hecho en Casa <i class="star"></i></span>
+    <span class="marquee__item">Yallah Habibi <i class="star"></i></span>
+  </div>
+</div>
+
+<!-- ====== NAV ====== -->
+<header class="nav">
+  <div class="nav__in">
+    <a class="nav__brand" href="#top" aria-label="Jeque Juárez inicio">
+      <img src="assets/logo.svg" alt="Jeque Juárez" style="height:56px">
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#historia">Nosotros</a>
+      <a href="#menu">Menú</a>
+      <a href="#galeria">Galería</a>
+      <a href="#local">Ubicación</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--cream btn--wa btn--hideSm" href="https://wa.me/524490000000" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M.06 24l1.69-6.16a11.87 11.87 0 01-1.59-5.95C.16 5.34 5.5 0 12.06 0a11.82 11.82 0 018.41 3.49 11.82 11.82 0 013.48 8.41c0 6.56-5.34 11.9-11.9 11.9a11.9 11.9 0 01-5.69-1.45L.06 24zm6.6-3.8c1.68 1 3.27 1.59 5.39 1.59 5.45 0 9.9-4.43 9.9-9.89A9.86 9.86 0 0012.06 2 9.88 9.88 0 002.16 11.9c0 2.22.65 3.88 1.74 5.62l-.99 3.62 3.75-.94zm11.39-5.46c-.07-.12-.27-.2-.57-.35-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.69.25-1.29.18-1.41z"></path></svg>
+        Pedir
+      </a>
+      <button class="nav__burger" id="navBurger" aria-label="Menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ====== HERO ====== -->
+<section class="hero" id="top">
+  <div class="hero__deco" aria-hidden="true">
+    <i class="star" style="top:8%;left:6%;width:22px;height:22px"></i>
+    <i class="star" style="top:70%;left:3%;width:14px;height:14px"></i>
+    <i class="star" style="top:18%;right:46%;width:12px;height:12px"></i>
+  </div>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <div class="hero__eyebrow">
+        <i class="star"></i>
+        <!-- TODO: si el año de fundación es real, agrégalo: "· Est. 0000" -->
+        <span class="kicker">Desde Jesús María, Aguascalientes</span>
+      </div>
+      <h1 class="display rotulo">
+        Tacos<br>árabes
+        <span class="script">yallah habibi</span>
+      </h1>
+      <p class="lead hero__sub">Carne marinada al trompo estilo libanés, envuelta en pan árabe recién hecho. La receta que cruzó el mar y llegó a la esquina de tu barrio.</p>
+      <div class="hero__actions">
+        <a class="btn btn--cream btn--wa" href="https://wa.me/524490000000" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M.06 24l1.69-6.16a11.87 11.87 0 01-1.59-5.95C.16 5.34 5.5 0 12.06 0a11.82 11.82 0 018.41 3.49 11.82 11.82 0 013.48 8.41c0 6.56-5.34 11.9-11.9 11.9a11.9 11.9 0 01-5.69-1.45L.06 24zm6.6-3.8c1.68 1 3.27 1.59 5.39 1.59 5.45 0 9.9-4.43 9.9-9.89A9.86 9.86 0 0012.06 2 9.88 9.88 0 002.16 11.9c0 2.22.65 3.88 1.74 5.62l-.99 3.62 3.75-.94zm11.39-5.46c-.07-.12-.27-.2-.57-.35-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.69.25-1.29.18-1.41z"></path></svg>
+          Pedir por WhatsApp
+        </a>
+        <a class="btn btn--ghost" href="#menu">Ver el menú →</a>
+      </div>
+    </div>
+    <div class="hero__media">
+      <div class="ph"><img src="assets/fotos/tacos-arabes.jpg" alt="Tacos árabes al trompo con piña y limón"></div>
+      <div class="hero__stamp" aria-hidden="true">
+        <div class="seal"><img src="assets/sello.svg" alt=""></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== MARQUEE 2 ====== -->
+<div class="marquee marquee--cream" aria-hidden="true">
+  <div class="marquee__track">
+    <span class="marquee__item">Trompo Encendido <i class="star"></i></span>
+    <span class="marquee__item">Pan Árabe Caliente <i class="star"></i></span>
+    <span class="marquee__item">Salsa de la Casa <i class="star"></i></span>
+    <span class="marquee__item">Abierto Hasta Tarde <i class="star"></i></span>
+    <span class="marquee__item">Trompo Encendido <i class="star"></i></span>
+    <span class="marquee__item">Pan Árabe Caliente <i class="star"></i></span>
+    <span class="marquee__item">Salsa de la Casa <i class="star"></i></span>
+    <span class="marquee__item">Abierto Hasta Tarde <i class="star"></i></span>
+  </div>
+</div>
+
+<!-- ====== HISTORIA ====== -->
+<section class="historia section" id="historia">
+  <div class="wrap historia__grid">
+    <div class="historia__side" aria-hidden="true">Jeque</div>
+    <div class="historia__body">
+      <span class="kicker" style="color:var(--orange)">¿Qué es un taco árabe?</span>
+      <h2 class="display rotulo">Una receta<br>con raíces<br>libanesas</h2>
+      <p class="lead historia__lead">A principios del siglo XX, migrantes libaneses llegaron a Puebla y trajeron el <em>shawarma</em>: carne marinada y asada al trompo, servida en pan pita. Con el tiempo nació el <strong>taco árabe</strong> — el mestizaje en un solo bocado. En Jeque Juárez lo preparamos como manda la tradición: pan árabe recién hecho, especias del Medio Oriente y la sazón de la esquina.</p>
+      <div class="facts">
+        <!-- TODO: confirmar estos datos antes de publicar (año del primer trompo y número de especias) -->
+        <div class="fact"><b class="pendiente">Por confirmar</b><span>Encendimos el primer trompo</span></div>
+        <div class="fact"><b>100%</b><span>Pan árabe hecho en casa</span></div>
+        <div class="fact"><b class="pendiente">Por confirmar</b><span>Especias en la marinada</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== MENÚ ====== -->
+<section class="menu section" id="menu">
+  <div class="wrap">
+    <div class="menu__head">
+      <h2 class="display rotulo rotulo--orange"><span class="script">يلا حبيبي</span>El Menú</h2>
+      <p class="lead" style="max-width:34ch;color:rgba(252,247,238,.74)">Todo se prepara al momento. Pide en barra o por WhatsApp para llevar.</p>
+    </div>
+
+    <div class="menu__tabs" role="tablist" id="menuTabs"></div>
+
+    <div class="menu__panel">
+      <div class="menu__list" id="menuList"></div>
+      <div class="menu__media">
+        <!-- La foto cambia con la pestaña (ver FOTO_MENU en el script) -->
+        <div class="ph"><img id="menuFoto" src="assets/fotos/tacos-arabes.jpg" alt="Tacos árabes al trompo con piña y limón"></div>
+        <p class="menu__foto-pie" id="menuFotoPie">Tacos árabes</p>
+        <p class="menu__note"><i class="star"></i> Los precios pueden variar. Confirma en sucursal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== GALERÍA / INSTAGRAM ====== -->
+<section class="galeria section" id="galeria">
+  <div class="wrap">
+    <div class="galeria__head">
+      <div>
+        <span class="kicker" style="color:var(--orange)">Galería</span>
+        <h2 class="display rotulo rotulo--orange">Recién salido</h2>
+      </div>
+      <div class="galeria__social">
+        <a class="ig" href="https://www.instagram.com/jequejuarez.ags/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle></svg>
+          @jequejuarez.ags
+        </a>
+        <a class="ig" href="https://web.facebook.com/profile.php?id=61569538797929" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3c-1.66 0-3 1.34-3 3v2H9v3h2v6h3v-6h2.5l.5-3h-3V9c0-.55.45-1 1-1z"></path></svg>
+        </a>
+      </div>
+    </div>
+    <div class="reels" id="reels"></div>
+    <div class="galeria__cta">
+      <a class="btn btn--red" href="https://www.instagram.com/jequejuarez.ags/" target="_blank" rel="noopener">Síguenos en Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== UBICACIÓN ====== -->
+<section class="local section" id="local">
+  <div class="wrap local__grid">
+    <div class="local__info">
+      <span class="kicker">Visítanos</span>
+      <h2 class="display rotulo"><span class="script">أهلا وسهلا</span>Ven al local</h2>
+      <div class="local__card">
+        <p class="local__addr"><strong>Trojes de Alonso 315&nbsp;A</strong><br>Col. Trojes de Alonso<br>Jesús María, Aguascalientes</p>
+        <table class="hours" id="hours"></table>
+        <div class="local__actions">
+          <a class="btn btn--solid" href="https://maps.google.com/?q=Jeque+Juarez+Trojes+de+Alonso+Jesus+Maria+Aguascalientes" target="_blank" rel="noopener">Cómo llegar →</a>
+          <a class="btn btn--red btn--wa" href="https://wa.me/524490000000" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M.06 24l1.69-6.16a11.87 11.87 0 01-1.59-5.95C.16 5.34 5.5 0 12.06 0a11.82 11.82 0 018.41 3.49 11.82 11.82 0 013.48 8.41c0 6.56-5.34 11.9-11.9 11.9a11.9 11.9 0 01-5.69-1.45L.06 24zm6.6-3.8c1.68 1 3.27 1.59 5.39 1.59 5.45 0 9.9-4.43 9.9-9.89A9.86 9.86 0 0012.06 2 9.88 9.88 0 002.16 11.9c0 2.22.65 3.88 1.74 5.62l-.99 3.62 3.75-.94zm11.39-5.46c-.07-.12-.27-.2-.57-.35-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.69.25-1.29.18-1.41z"></path></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="local__map">
+      <div class="ph"><img src="assets/fotos/local.jpg" alt="Local de Jeque Juárez, pizarrón de menú y trompo"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <img src="assets/logo-vertical.svg" alt="Taquería Jeque Juárez">
+      <p>Los auténticos tacos árabes. Hechos con pan recién horneado, especias del Medio Oriente y mucho cariño.</p>
+    </div>
+    <div>
+      <h4>Explora</h4>
+      <ul>
+        <li><a href="#historia">Nosotros</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#local">Ubicación</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <ul>
+        <!-- TODO: número de WhatsApp real en todos los enlaces wa.me/52… -->
+        <li><a href="https://wa.me/524490000000" target="_blank" rel="noopener">WhatsApp · por confirmar</a></li>
+        <li><a href="https://www.instagram.com/jequejuarez.ags/" target="_blank" rel="noopener">Instagram · @jequejuarez.ags</a></li>
+        <li><a href="https://web.facebook.com/profile.php?id=61569538797929" target="_blank" rel="noopener">Facebook · Jeque Juárez</a></li>
+        <li><a href="https://maps.google.com/?q=Jeque+Juarez+Trojes+de+Alonso+Jesus+Maria" target="_blank" rel="noopener">Trojes de Alonso, Jesús María</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__bottom">
+    <span>© <span id="year"></span> Taquería Jeque Juárez · Jesús María, Ags.</span>
+    <span class="script">يلا حبيبي · Yallah Habibi</span>
+  </div>
+</footer>
+
+<script>
+/* ===== Jeque Juárez — app.js ===== */
+(function () {
+  "use strict";
+
+  /* ---------- nav (mobile) ---------- */
+  var burger = document.getElementById("navBurger");
+  var links = document.getElementById("navLinks");
+  if (burger && links) {
+    burger.addEventListener("click", function () {
+      var open = links.getAttribute("data-open") === "true";
+      links.setAttribute("data-open", String(!open));
+      burger.setAttribute("aria-expanded", String(!open));
+    });
+    links.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") {
+        links.setAttribute("data-open", "false");
+        burger.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* ---------- year ---------- */
+  var y = document.getElementById("year");
+  if (y) y.textContent = new Date().getFullYear();
+
+  /* ---------- menu data (carta real) ---------- */
+  var MENU = {
+    "Tacos Árabes": [
+      { n: "Jeque", d: "Tortilla árabe con trompo árabe. La especialidad de la casa.", p: "$48", tag: "La casa" },
+      { n: "Jeque con Queso", d: "El Jeque de siempre, ahora con queso fundido.", p: "$55" },
+      { n: "Sultán", d: "Tortilla de maíz con trompo árabe.", p: "$22" },
+      { n: "Sultán con Queso", d: "Trompo árabe en maíz con queso fundido.", p: "$30" }
+    ],
+    "Al Pastor": [
+      { n: "Juárez", d: "Tortilla árabe con pastor. Nuestro clásico al pastor.", p: "$48", tag: "Popular" },
+      { n: "Juárez con Queso", d: "Pastor en tortilla árabe con queso fundido.", p: "$55" },
+      { n: "Pastor", d: "Pastor en tortilla de maíz.", p: "$22" },
+      { n: "Pastor con Queso", d: "Pastor en maíz con queso fundido.", p: "$30" }
+    ],
+    "Sirloin": [
+      { n: "Sirloin en Maíz", d: "Tacos de sirloin en tortilla de maíz.", p: "$48" },
+      { n: "Sirloin con Maíz y Queso", d: "Sirloin en maíz con queso fundido.", p: "$55" },
+      { n: "Sirloin en Pita", d: "Sirloin servido en pan árabe (pita).", p: "$99" },
+      { n: "Sirloin en Pita y Queso", d: "Sirloin en pan árabe con queso.", p: "$105" }
+    ],
+    "Gringas": [
+      { n: "Gringa Árabe", d: "Tortilla de harina con queso y trompo árabe.", p: "$45" },
+      { n: "Gringa Pastor", d: "Tortilla de harina con queso y pastor.", p: "$45" },
+      { n: "Suprema Árabe o Pastor", d: "Doble tortilla de harina y queso.", p: "$55", tag: "Para compartir" },
+      { n: "Suprema Sirloin", d: "Doble tortilla de harina, queso y sirloin.", p: "$85" }
+    ],
+    "Tortas": [
+      { n: "Torta Árabe o Pastor", d: "Tu trompo favorito en torta.", p: "$55" },
+      { n: "Con Queso", d: "Torta de árabe o pastor con queso.", p: "$62" },
+      { n: "Torta Sirloin", d: "Sirloin en torta.", p: "$72" },
+      { n: "Sirloin con Queso", d: "Torta de sirloin con queso.", p: "$79" }
+    ],
+    "Por Kilo": [
+      { n: "Árabe", d: "½ kg $230 · 1 kg $410. Incluye tortillas y salsas.", p: "$410", tag: "Para llevar" },
+      { n: "Pastor", d: "½ kg $230 · 1 kg $410. Incluye tortillas y salsas.", p: "$410" },
+      { n: "Sirloin", d: "½ kg $450 · 1 kg $850. Incluye tortillas y salsas.", p: "$850" }
+    ],
+    "Entradas y Postres": [
+      { n: "Jocoque", d: "Crema árabe fermentada con aceite de oliva y pan.", p: "$40" },
+      { n: "Tabulé", d: "Ensalada libanesa de perejil, trigo y limón.", p: "$45", tag: "Veg" },
+      { n: "Pita Extra", d: "Pan árabe extra.", p: "$15" },
+      { n: "Jericalla", d: "Postre cremoso estilo Jalisco.", p: "$39" },
+      { n: "Flan", d: "Flan casero.", p: "$39" }
+    ],
+    "Bebidas": [
+      { n: "Refrescos", d: "Coca-Cola y la línea completa, bien fríos.", p: "$35" },
+      { n: "Aguas Frescas", d: "Del día, naturales.", p: "$30" },
+      { n: "Cerveza", d: "Bien fría para acompañar.", p: "—" }
+    ]
+  };
+
+  var tagClass = { "Picante": "mitem__tag--spicy" };
+  var tabsEl = document.getElementById("menuTabs");
+  var listEl = document.getElementById("menuList");
+
+  // foto que acompaña cada pestaña del menú
+  var FOTO_MENU = {
+    "Tacos Árabes": ["assets/fotos/tacos-arabes.jpg", "Tacos árabes al trompo con piña y limón", "Tacos árabes"],
+    "Al Pastor": ["assets/fotos/trompo.jpg", "Trompo al fuego", "El trompo"],
+    "Sirloin": ["assets/fotos/plato-pina.jpg", "Plato de tacos con piña", "Al plato"],
+    "Gringas": ["assets/fotos/trompo.jpg", "Trompo al fuego", "El trompo"],
+    "Tortas": ["assets/fotos/trompo.jpg", "Trompo al fuego", "El trompo"],
+    "Por Kilo": ["assets/fotos/trompo.jpg", "Trompo al fuego", "Directo del trompo"],
+    "Entradas y Postres": ["assets/fotos/local.jpg", "El local y el pizarrón del menú", "En el local"],
+    "Bebidas": ["assets/fotos/local.jpg", "El local y el pizarrón del menú", "En el local"]
+  };
+  var fotoEl = document.getElementById("menuFoto"), fotoPie = document.getElementById("menuFotoPie");
+
+  function renderMenu(cat) {
+    if (!listEl) return;
+    var f = FOTO_MENU[cat];
+    if (f && fotoEl && fotoEl.getAttribute("src") !== f[0]) { fotoEl.src = f[0]; fotoEl.alt = f[1]; fotoPie.textContent = f[2]; }
+    listEl.innerHTML = "";
+    MENU[cat].forEach(function (it) {
+      var row = document.createElement("div");
+      row.className = "mitem";
+      var tag = it.tag ? '<span class="mitem__tag ' + (tagClass[it.tag] || "") + '">' + it.tag + "</span>" : "";
+      row.innerHTML =
+        '<div class="mitem__name">' + it.n + tag + "</div>" +
+        '<div class="mitem__price">' + it.p + "</div>" +
+        '<p class="mitem__desc">' + it.d + "</p>";
+      listEl.appendChild(row);
+    });
+  }
+
+  if (tabsEl) {
+    Object.keys(MENU).forEach(function (cat, i) {
+      var b = document.createElement("button");
+      b.className = "menu__tab";
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", i === 0 ? "true" : "false");
+      b.textContent = cat;
+      b.addEventListener("click", function () {
+        tabsEl.querySelectorAll(".menu__tab").forEach(function (t) {
+          t.setAttribute("aria-selected", "false");
+        });
+        b.setAttribute("aria-selected", "true");
+        renderMenu(cat);
+      });
+      tabsEl.appendChild(b);
+    });
+    renderMenu(Object.keys(MENU)[0]);
+  }
+
+  /* ---------- galería (cada foto abre el Instagram) ---------- */
+  var FOTOS = [
+    { src: "assets/fotos/trompo.jpg", alt: "Trompo al fuego", pie: "El trompo" },
+    { src: "assets/fotos/tacos-arabes.jpg", alt: "Tacos árabes con piña y limón", pie: "Tacos árabes" },
+    { src: "assets/fotos/plato-pina.jpg", alt: "Plato de tacos con piña", pie: "Al plato" },
+    { src: "assets/fotos/local.jpg", alt: "El local con el pizarrón del menú", pie: "El local" }
+  ];
+  var reelsEl = document.getElementById("reels");
+  if (reelsEl) {
+    FOTOS.forEach(function (r) {
+      var a = document.createElement("a");
+      a.className = "reel";
+      a.href = "https://www.instagram.com/jequejuarez.ags/";
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.innerHTML =
+        '<div class="ph"><img src="' + r.src + '" alt="' + r.alt + '" loading="lazy"></div>' +
+        '<div class="reel__grad"></div>' +
+        '<div class="reel__meta"><span class="reel__plays">' + r.pie + "</span></div>";
+      reelsEl.appendChild(a);
+    });
+  }
+
+  /* ---------- hours ---------- */
+  var HOURS = [
+    { d: "Lunes", h: "Cerrado", i: 1 },
+    { d: "Martes", h: "6:00 pm – 12:00 am", i: 2 },
+    { d: "Miércoles", h: "6:00 pm – 12:00 am", i: 3 },
+    { d: "Jueves", h: "6:00 pm – 12:00 am", i: 4 },
+    { d: "Viernes", h: "6:00 pm – 2:00 am", i: 5 },
+    { d: "Sábado", h: "6:00 pm – 2:00 am", i: 6 },
+    { d: "Domingo", h: "5:00 pm – 11:00 pm", i: 0 }
+  ];
+  var hoursEl = document.getElementById("hours");
+  if (hoursEl) {
+    var today = new Date().getDay();
+    HOURS.forEach(function (row) {
+      var tr = document.createElement("tr");
+      if (row.i === today) tr.setAttribute("data-today", "true");
+      tr.innerHTML = "<td>" + row.d + (row.i === today ? " · hoy" : "") + "</td><td>" + row.h + "</td>";
+      hoursEl.appendChild(tr);
+    });
+  }
+})();
+</script>
+</body></html>
